@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面不存在 · LANSyncBox</title>
+    <meta name="description" content="LANSyncBox 文档页面不存在。">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/assets/style.css?v=26.12.04.1">
+    <style>
+        .nf {
+            min-height: 78vh;
+            padding-top: 64px;
+            padding-bottom: 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .nf-code {
+            margin: 0;
+            font-family: var(--mono, Consolas, monospace);
+            font-size: 12px;
+            letter-spacing: .16em;
+            color: var(--faint, #8FA1AA);
+        }
+        .nf-title {
+            margin: 12px 0 8px;
+            font-size: 28px;
+            line-height: 1.3;
+            color: var(--dark, #1F2E37);
+        }
+        .nf-text {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--sub, #4A606C);
+        }
+        .nf-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 26px;
+        }
+        .nf-link {
+            display: inline-flex;
+            align-items: center;
+            height: 36px;
+            padding: 0 16px;
+            border: 1px solid var(--line-strong, #D2DFE3);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--dark, #1F2E37);
+            font-size: 13.5px;
+            text-decoration: none;
+            transition: border-color .16s ease, background .16s ease;
+        }
+        .nf-link:hover { border-color: var(--sub, #4A606C); }
+        .nf-link.is-primary {
+            border-color: var(--accent-dark, #0B5C67);
+            background: var(--accent-dark, #0B5C67);
+            color: #fff;
+        }
+        .nf-link.is-primary:hover {
+            border-color: var(--accent, #12808F);
+            background: var(--accent, #12808F);
+        }
+    </style>
+    <script>
+        (function () {
+            // 旧版 /zh-cn/、/en/ 前缀路径：跳回根路径并带上语言参数
+            var m = window.location.pathname.match(/^\/(zh-cn|en)(?:\/|$)/i);
+            if (!m) return;
+            var extra = window.location.search.replace(/^\?/, '');
+            window.location.replace('/?lang=' + m[1].toLowerCase() + (extra ? '&' + extra : '') + window.location.hash);
+        })();
+    </script>
+</head>
+<body>
+<main class="container nf">
+    <p class="nf-code">404</p>
+    <h1 class="nf-title" data-en="Page not found">页面不存在</h1>
+    <p class="nf-text" data-en="The page you requested has moved or was never here.">你访问的页面已被移动或从未存在。</p>
+    <div class="nf-actions">
+        <a class="nf-link is-primary" href="/" data-en="Back to home">返回首页</a>
+        <a class="nf-link" href="/#trouble" data-en="Troubleshooting">疑难排查</a>
+    </div>
+</main>
+<script>
+    (function () {
+        var lang = '';
+        var m = (window.location.search || '').match(/[?&]lang=(zh-cn|en)(?:&|$)/i);
+        if (m) lang = m[1].toLowerCase();
+        if (!lang) { try { lang = localStorage.getItem('site-lang') || ''; } catch (e) { } }
+        if (lang !== 'zh-cn' && lang !== 'en') {
+            var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+            lang = nav.indexOf('zh') === 0 ? 'zh-cn' : 'en';
+        }
+        if (lang !== 'en') return;
+        document.documentElement.lang = 'en';
+        document.title = 'Page not found · LANSyncBox';
+        Array.prototype.forEach.call(document.querySelectorAll('[data-en]'), function (el) {
+            el.textContent = el.getAttribute('data-en');
+        });
+        // 保持语言参数，避免点按钮后又回到中文
+        Array.prototype.forEach.call(document.querySelectorAll('.nf-link'), function (a) {
+            var href = a.getAttribute('href');
+            var hash = '';
+            var i = href.indexOf('#');
+            if (i >= 0) { hash = href.slice(i); href = href.slice(0, i); }
+            a.setAttribute('href', href + '?lang=en' + hash);
+        });
+    })();
+</script>
+</body>
+</html>
