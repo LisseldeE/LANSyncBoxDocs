@@ -12,7 +12,7 @@
         'zh-cn': {
             // ---------- meta ----------
             'meta.title': '使用文档 · LANSyncBox',
-            'meta.description': 'LANSyncBox 使用文档：安装、房间、同步目录、投递与剪贴板、手机访问、疑难排查。',
+            'meta.description': 'LANSyncBox 使用文档：安装、房间、同步目录与缓存位置、投递与剪贴板、手机访问、疑难排查。',
 
             // ---------- 顶栏 / 侧栏 ----------
             'brand.tag': '文档',
@@ -65,12 +65,17 @@
             // ---------- 同步 ----------
             'sync.title': '同步',
             'sync.folder.title': '同步目录在哪',
-            'sync.folder.lead': '同步目录由程序固定，创建或加入房间时自动生成，无需手动选择：',
+            'sync.folder.lead': '同步目录位于「缓存位置」下的 <code>SyncFolder/&lt;房间号&gt;</code>，创建或加入房间时自动生成，无需手动选择。缓存位置默认在用户主目录：',
             'sync.table.os': '系统',
-            'sync.table.path': '路径',
+            'sync.table.path': '默认路径',
             'sync.path.win': '<code>C:\\Users\\&lt;用户名&gt;\\LANSyncBox\\SyncFolder\\&lt;房间号&gt;</code>',
             'sync.path.unix': '<code>~/LANSyncBox/SyncFolder/&lt;房间号&gt;</code>',
-            'sync.folder.note': '在「设置」中可以查看各房间目录的占用、清空缓存，或直接打开 <code>SyncFolder</code> 根目录。',
+            'sync.folder.note': '同步文件、各房间状态库（<code>db</code>）、更新缓存与网页上传缓存都统一存放在缓存位置下。在「设置 → 缓存」中可以查看当前缓存位置与各目录占用、逐个清空，或直接打开 <code>SyncFolder</code> 根目录。',
+            'sync.cache.title': '更换缓存位置',
+            'sync.cache.body1': '首次启动（含升级到 R1.2.7.0 后的首次启动）会先出现「缓存文件位置」向导：选择「默认」沿用当前保存位置，或选择「自定义」把缓存放到空间更大的磁盘，程序会在所选目录下创建 <code>LANSyncBox_Files</code>。',
+            'sync.cache.body2': '之后如需更换：打开「设置 → 缓存」，点击右上角「缓存位置」，重新选择默认或自定义。已有缓存会在确认后自动迁移到新位置，迁移期间请勿关闭程序。',
+            'sync.cache.body3': '目标目录需为空或尚不存在，且不能选择当前数据目录（或当前缓存目录）及其子目录；空间不足或目标不可写时不会开始迁移，中途失败会自动回滚并保留原数据。',
+            'sync.cache.note': '升级后首次启动的向导只出现一次，保持「默认」继续即可：已有缓存留在原位置，不会被移动或重新传输。',
             'sync.start.title': '开始同步',
             'sync.start.body': '把文件拖入同步列表即可，拖到顶部工具条也能快速添加。首次同步会做全量比对，之后只传输变动部分。',
             'sync.resume.title': '传输中断',
@@ -120,6 +125,7 @@
             'trouble.row5': '<td>清空缓存后文件不见了</td><td>缓存就是同步目录，清空不可撤销</td><td><a href="#trouble-cache">查看</a></td>',
             'trouble.row6': '<td>删除后残留空目录 / 改名失败</td><td>文件是否被其他程序占用、版本是否最新</td><td><a href="#trouble-readonly">查看</a></td>',
             'trouble.row7': '<td>macOS 提示无法打开</td><td>应用未签名，右键打开或点「仍要打开」</td><td><a href="#trouble-macos">查看</a></td>',
+            'trouble.row8': '<td>更换缓存位置失败 / 迁移卡住</td><td>目标目录为空、可写、空间足够，迁移中勿关闭程序</td><td><a href="#trouble-migrate">查看</a></td>',
             'trouble.steps': '处理步骤',
 
             'trouble.discover.title': '两端互相发现不了 / 无法连接',
@@ -146,9 +152,18 @@
             'trouble.paste.s1': '依次确认接收端在线、与发送端在同一房间、投递已完成。若胶囊栏显示「已取消」，说明接收端主动取消了这次投递。',
 
             'trouble.cache.title': '清空缓存后文件不见了',
-            'trouble.cache.cause': '<span class="tag">可能原因</span>缓存就是各房间的同步目录，清空会删除目录及其中文件，且不可撤销。',
+            'trouble.cache.cause': '<span class="tag">可能原因</span>缓存就是各房间的同步目录，清空会删除目录及其中文件，且不可撤销；缓存位置若已改为自定义目录，文件也在新位置下。',
             'trouble.cache.s1': '让其他同房间设备在线，触发重新同步；',
             'trouble.cache.s2': '重要文件请另存备份，不要只依赖单一节点。',
+            'trouble.cache.s3': '到「设置 → 缓存」确认「当前缓存位置」，判断文件实际存放在哪里。',
+
+            'trouble.migrate.title': '更换缓存位置失败或迁移卡住',
+            'trouble.migrate.cause': '<span class="tag">可能原因</span>目标目录非空；目标目录只读或无权写入；目标磁盘剩余空间不足；迁移过程中关闭了程序；选择了当前数据目录（或当前缓存目录）及其子目录。',
+            'trouble.migrate.s1': '目标目录需为空或尚不存在，程序会在所选目录下创建 <code>LANSyncBox_Files</code>；',
+            'trouble.migrate.s2': '确认目标磁盘剩余空间不小于当前缓存占用（缓存大小显示在主界面底部与设置页）；',
+            'trouble.migrate.s3': '迁移期间不要关闭程序，关闭主窗口会被拦截；',
+            'trouble.migrate.s4': '迁移失败会自动回滚，原数据保留在旧位置，处理后重新选择即可；',
+            'trouble.migrate.s5': '完成后在「设置 → 缓存」确认「当前缓存位置」已指向新目录，并核对下方各房间目录与网页上传缓存的占用。',
 
             'trouble.readonly.title': '删除后残留空目录、改名失败',
             'trouble.readonly.cause': '<span class="tag">可能原因</span>文件或目录正被其他程序占用（编辑器、云盘同步、杀毒扫描等），系统拒绝删除或改名；版本较旧时，也可能因只读属性处理不完整而失败。',
@@ -183,7 +198,7 @@
         'en': {
             // ---------- meta ----------
             'meta.title': 'Documentation · LANSyncBox',
-            'meta.description': 'LANSyncBox documentation: installation, rooms, sync folders, delivery and clipboard, mobile access, and troubleshooting.',
+            'meta.description': 'LANSyncBox documentation: installation, rooms, sync folders and cache location, delivery and clipboard, mobile access, and troubleshooting.',
 
             // ---------- header / sidebar ----------
             'brand.tag': 'Docs',
@@ -236,12 +251,17 @@
             // ---------- sync ----------
             'sync.title': 'Sync',
             'sync.folder.title': 'Where are the sync folders',
-            'sync.folder.lead': 'The sync folder is fixed by the app and created automatically when you create or join a room; no manual selection is needed:',
+            'sync.folder.lead': 'The sync folder lives under your <b>cache location</b> as <code>SyncFolder/&lt;room-number&gt;</code> and is created automatically when you create or join a room; no manual selection is needed. By default the cache location is in your home directory:',
             'sync.table.os': 'OS',
-            'sync.table.path': 'Path',
+            'sync.table.path': 'Default path',
             'sync.path.win': '<code>C:\\Users\\&lt;username&gt;\\LANSyncBox\\SyncFolder\\&lt;room-number&gt;</code>',
             'sync.path.unix': '<code>~/LANSyncBox/SyncFolder/&lt;room-number&gt;</code>',
-            'sync.folder.note': "In Settings you can check each room's folder usage, clear the cache, or open the <code>SyncFolder</code> root directly.",
+            'sync.folder.note': "Synced files, per-room state databases (<code>db</code>), the update cache, and the web upload cache all live under the cache location. Settings → Cache shows the current cache location and each folder's usage, lets you clear folders one by one, and can open the <code>SyncFolder</code> root directly.",
+            'sync.cache.title': 'Changing the cache location',
+            'sync.cache.body1': 'On first launch (including the first launch after upgrading to R1.2.7.0) a "Cache Location" wizard appears: choose Default to keep the current location, or Custom to put the cache on a larger disk — the app then creates <code>LANSyncBox_Files</code> under the folder you pick.',
+            'sync.cache.body2': 'To change it later: open Settings → Cache, click "Cache location" at the top right, and choose Default or Custom again. Existing cache is migrated automatically after you confirm; keep the app open during migration.',
+            'sync.cache.body3': 'The target folder must be empty or not exist yet, and cannot be the current data folder (or current cache folder) or a subfolder of either. If space is insufficient or the target is not writable the migration does not start, and a failure midway rolls back and keeps the original data.',
+            'sync.cache.note': 'The wizard appears only once after the upgrade; keep Default and continue — existing cache stays where it is and is neither moved nor transferred again.',
             'sync.start.title': 'Start syncing',
             'sync.start.body': 'Drag files into the sync list, or drop them onto the top toolbar for quick adding. The first sync compares everything; afterwards only changes are transferred.',
             'sync.resume.title': 'Interrupted transfer',
@@ -291,6 +311,7 @@
             'trouble.row5': '<td>Files missing after clearing the cache</td><td>The cache is the sync folder; clearing is irreversible</td><td><a href="#trouble-cache">Details</a></td>',
             'trouble.row6': '<td>Leftover empty folders / failed renames</td><td>The file is in use by another program, or the version is old</td><td><a href="#trouble-readonly">Details</a></td>',
             'trouble.row7': '<td>macOS says the app cannot be opened</td><td>The app is unsigned; right-click Open or click Open Anyway</td><td><a href="#trouble-macos">Details</a></td>',
+            'trouble.row8': '<td>Changing the cache location fails / migration stuck</td><td>Target folder empty and writable, enough free space, keep the app open</td><td><a href="#trouble-migrate">Details</a></td>',
             'trouble.steps': 'Steps',
 
             'trouble.discover.title': 'Two devices cannot find each other / connect',
@@ -317,9 +338,18 @@
             'trouble.paste.s1': 'Check in order: the receiver is online, in the sender\'s room, and the delivery has finished. If the capsule bar says "Cancelled", the receiver cancelled this delivery.',
 
             'trouble.cache.title': 'Files are missing after clearing the cache',
-            'trouble.cache.cause': "<span class=\"tag\">Possible cause</span>The cache is each room's sync folder; clearing deletes the folder and its files, irreversibly.",
+            'trouble.cache.cause': '<span class="tag">Possible cause</span>The cache is each room\'s sync folder; clearing deletes the folder and its files, irreversibly. If the cache location was changed to a custom folder, the files live there.',
             'trouble.cache.s1': 'Bring another device in the same room online to trigger a re-sync;',
             'trouble.cache.s2': 'Keep separate backups of important files rather than relying on a single node.',
+            'trouble.cache.s3': 'Check "Current cache location" in Settings → Cache to see where the files are actually stored.',
+
+            'trouble.migrate.title': 'Changing the cache location fails or migration gets stuck',
+            'trouble.migrate.cause': '<span class="tag">Possible cause</span>The target folder is not empty; the target folder is read-only or not writable; the target disk lacks free space; the app was closed during migration; the current data folder (or current cache folder) or one of its subfolders was selected.',
+            'trouble.migrate.s1': 'The target folder must be empty or not exist yet; the app creates <code>LANSyncBox_Files</code> under the folder you pick;',
+            'trouble.migrate.s2': 'Make sure the target disk has at least as much free space as the current cache size (shown at the bottom of the main window and in Settings);',
+            'trouble.migrate.s3': 'Do not close the app during migration; closing the main window is blocked;',
+            'trouble.migrate.s4': 'A failed migration rolls back automatically and keeps the original data in the old location — choose again after fixing the cause;',
+            'trouble.migrate.s5': 'When done, confirm in Settings → Cache that "Current cache location" points to the new folder, and check the sizes of the room folders and the web upload cache listed below.',
 
             'trouble.readonly.title': 'Leftover empty folders or failed renames after deletion',
             'trouble.readonly.cause': '<span class="tag">Possible cause</span>The file or folder is in use by another program (editor, cloud sync, antivirus scan), so the system refuses to delete or rename it; older versions may also fail when the read-only attribute is not fully handled.',
